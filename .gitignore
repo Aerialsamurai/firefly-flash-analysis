@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+firefly_output/
+*.mp4
+*.mov
+*.egg-info/
+build/
+dist/
+.venv/

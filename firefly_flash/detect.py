@@ -1,5 +1,5 @@
-"""Find flashes in every frame. Based on the detector in github.com/pranshu1504/Firefly-Synchronization
-(grayscale, blur, local adaptive threshold, small-blob filter) with onset linking added."""
+"""Find flashes in every frame (grayscale, blur, local adaptive threshold, small-blob filter),
+then link detections over time to mark where each flash starts."""
 import os, time, multiprocessing as mp
 import cv2, numpy as np
 from scipy.spatial import cKDTree

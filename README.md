@@ -53,9 +53,3 @@ firefly run FOLDER [options]
 - `--out DIR`: put the results somewhere else.
 
 Run `firefly run --help` to see the rest.
-
-## Credit and licence
-
-The flash detector follows the method of [pranshu1504/Firefly-Synchronization](https://github.com/pranshu1504/Firefly-Synchronization). This repository has its own re-implementation of it.
-
-MIT licence, see `LICENSE`.

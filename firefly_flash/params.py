@@ -1,5 +1,6 @@
 """Work out image-processing settings for one video by looking at a sample of its frames."""
 import cv2, numpy as np
+from scipy import ndimage
 from .utils import odd
 from .glossary import SETTING_HELP
 
@@ -44,10 +45,11 @@ def auto_tune(video, max_seconds=None):
         m = (d > thr).astype(np.uint8)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
         n, lab, st, cen = cv2.connectedComponentsWithStats(m, connectivity=8)
-        for k in range(1, n):
-            a = st[k, cv2.CC_STAT_AREA]
-            if 2 <= a <= 3000:
-                areas.append(a); peaks.append(g[lab == k].max())
+        a = st[1:, cv2.CC_STAT_AREA]
+        keep = np.nonzero((a >= 2) & (a <= 3000))[0] + 1
+        if len(keep):  # brightest pixel of every kept spot in one pass, not one full-frame scan per spot
+            areas.extend(st[keep, cv2.CC_STAT_AREA].tolist())
+            peaks.extend(np.atleast_1d(ndimage.maximum(g, lab, keep)).tolist())
     areas = np.array(areas); peaks = np.array(peaks)
     if len(areas) >= 30:
         a_med = float(np.median(areas))

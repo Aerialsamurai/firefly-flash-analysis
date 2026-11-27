@@ -1,7 +1,7 @@
 """Single-file mode: copy this file into the folder that holds your videos and run it
 (double-click, or `python run_here.py`). Add --long-exposure to also make long exposure pictures."""
 import os, subprocess, sys
-REPO = "git+https://github.com/Aerialsamurai/firefly-flash-analysis"
+REPO = "https://github.com/Aerialsamurai/firefly-flash-analysis/archive/refs/heads/main.zip"  # zip: no git needed
 try:
     import firefly_flash  # noqa
 except ImportError:
